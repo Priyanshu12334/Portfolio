@@ -28,7 +28,7 @@ export default function About() {
 
             <p className="about__text">
               My core toolkit is the <strong>MERN stack</strong> (MongoDB, Express.js, React, Node.js),
-              alongside technologies like Redis, Socket.IO, Docker, PostgreSQL, MySQL, and LLM APIs (Gemini & Groq).
+              alongside technologies like Redis, Socket.IO, Docker, PostgreSQL, MySQL, and LLM APIs.
             </p>
 
             <div className="about__highlights">
