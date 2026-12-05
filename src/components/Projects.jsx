@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import aiHealthImg from '../assets/ai-health.png';
-import chatAppImg from '../assets/chat-app.png';
+import whatIfImg from '../assets/what-if.webp';
 import TaskPilot from '../assets/taskpilot.png';
 import leadFlowImg from '../assets/LeadFlow.png';
 
@@ -61,21 +61,37 @@ const projects = [
     githubUrl: 'https://github.com/Priyanshu12334/ai-health-companion',
   },
   {
-    id: 'ChatCrypt',
-    title: 'ChatCrypt',
-    tagline: 'Realtime Chat Application',
-    problem: 'Users need a simple and private way to connect and chat with others in real time.',
-    solution: 'Built a real-time chat platform with unique usernames, secure authentication, instant messaging, and persistent chat history.',
-    image: chatAppImg,
-    tech: ['React', 'Node.js', 'Express.js', 'Tailwind CSS', 'Socket.IO', 'REST API', 'MongoDB', 'Mongoose', 'JWT Auth'],
+    id: 'WhatIf',
+    title: 'What If?',
+    tagline: 'AI-Powered Scenario Exploration Platform',
+    problem: 'Traditional trivia and polling apps lack depth, daily engagement hooks, and dynamic personalization for exploring hypothetical scenarios.',
+    solution: 'Built an interactive full-stack platform combining daily community polls, streak tracking, curated scenario universes, and an AI engine that generates reasoned outcomes for custom user-submitted "what-if" questions.',
+    image: whatIfImg,
+    tech: ['React', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'grok api', 'REST API', 'JWT Auth'],
     features: [
-      'Connect with users using unique usernames',
-      'Real-time messaging with Socket.IO',
-      'JWT-based secure authentication',
-      'Persistent conversation history',
+      {
+        title: 'Daily Live Polls',
+        description: 'Global daily questions with real-time vote aggregation and AI outcome insights.',
+      },
+      {
+        title: 'Streak Tracking',
+        description: 'Gamified daily participation streaks to boost user retention.',
+      },
+      {
+        title: 'Curated Universes',
+        description: 'Instant search and genre filtering across Cinema, Anime, Science, and History.',
+      },
+      {
+        title: 'Ask AI Engine',
+        description: 'Custom prompt interface generating structured outcomes for user-submitted scenarios.',
+      },
+      {
+        title: 'Auth & History',
+        description: 'Secure user authentication with saved recent activity and responsive UI.',
+      },
     ],
-    liveUrl: 'https://fullstack-chat-app-seven-tawny.vercel.app/',
-    githubUrl: 'https://github.com/Priyanshu12334/fullstack-chat-app',
+    liveUrl: 'https://what-if-ask.vercel.app',
+    githubUrl: 'https://github.com/Priyanshu12334/what-if',
   },
 ];
 
@@ -239,12 +255,28 @@ export default function Projects() {
                         <div className="project__features">
                           <span className="project__features-label">Key Technical Features</span>
                           <ul className="project__features-list">
-                            {project.features.map((feature) => (
-                              <li key={feature} className="project__feature-item">
-                                <span className="project__feature-dot" aria-hidden="true" />
-                                {renderAmpersands(feature)}
-                              </li>
-                            ))}
+                            {project.features.map((feature) => {
+                              const isStructured = typeof feature === 'object' && feature !== null;
+                              const featureKey = isStructured ? feature.title : feature;
+
+                              return (
+                                <li key={featureKey} className="project__feature-item">
+                                  <span className="project__feature-dot" aria-hidden="true" />
+                                  <span className="project__feature-text">
+                                    {isStructured ? (
+                                      <>
+                                        <strong className="project__feature-title">
+                                          {renderAmpersands(feature.title)}:
+                                        </strong>{' '}
+                                        {renderAmpersands(feature.description)}
+                                      </>
+                                    ) : (
+                                      renderAmpersands(feature)
+                                    )}
+                                  </span>
+                                </li>
+                              );
+                            })}
                           </ul>
                         </div>
                       )}

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { PhoneCall, Send } from 'lucide-react';
 import { SiGmail } from 'react-icons/si';
-import { GitHubIcon, InstagramIcon, LinkedInIcon } from './SocialIcons';
+import { GitHubIcon, XIcon, LinkedInIcon } from './SocialIcons';
 
 export default function Contact() {
   const [isSending, setIsSending] = useState(false);
@@ -116,16 +116,16 @@ export default function Contact() {
                   className="social-icon"
                   aria-label="GitHub"
                 >
-                  <GitHubIcon size={20} color="#f0f6fc" />
+                  <GitHubIcon size={20} color="#FFFFFF" />
                 </a>
                 <a
-                  href="https://www.instagram.com/priyanshu_suyal_?igsi=MW54MmNqYzhyeTlpOA=="
+                  href="https://x.com/PriyanshuSuyal8"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="social-icon"
-                  aria-label="Instagram"
+                  aria-label="X (Twitter)"
                 >
-                  <InstagramIcon size={20} />
+                  <XIcon size={20} color="#FFFFFF" />
                 </a>
               </div>
             </div>

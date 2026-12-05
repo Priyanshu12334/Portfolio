@@ -1,7 +1,6 @@
 import { Download, ArrowRight } from 'lucide-react';
-import { GitHubIcon, InstagramIcon, LinkedInIcon } from './SocialIcons';
+import { GitHubIcon, XIcon, LinkedInIcon } from './SocialIcons';
 import Terminal from './Terminal';
-import myPhoto from '../assets/my.png';
 
 export default function Hero() {
   return (
@@ -59,7 +58,7 @@ export default function Hero() {
                 className="social-icon"
                 aria-label="LinkedIn Profile"
               >
-                <LinkedInIcon size={22} color="#0A66C2" />
+                <LinkedInIcon size={20} color="#0A66C2" />
               </a>
               <a
                 href="https://github.com/Priyanshu12334"
@@ -68,16 +67,16 @@ export default function Hero() {
                 className="social-icon"
                 aria-label="GitHub Profile"
               >
-                <GitHubIcon size={22} color="#f0f6fc" />
+                <GitHubIcon size={20} color="#FFFFFF" />
               </a>
               <a
-                href="https://www.instagram.com/priyanshu_suyal_?igsi=MW54MmNqYzhyeTlpOA=="
+                href="https://x.com/PriyanshuSuyal8"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-icon"
-                aria-label="Instagram Profile"
+                aria-label="X (Twitter)"
               >
-                <InstagramIcon size={22} />
+                <XIcon size={20} color="#FFFFFF" />
               </a>
             </div>
           </div>
@@ -88,7 +87,16 @@ export default function Hero() {
           {/* Profile photo */}
           <div className="hero__image-wrapper">
             <div className="hero__image-container">
-              <img src={myPhoto} alt="Priyanshu Suyal" className="hero__img" />
+              <img
+                src="/my-profile.webp"
+                alt="Priyanshu Suyal"
+                className="hero__img"
+                width={480}
+                height={480}
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
+              />
             </div>
           </div>
 

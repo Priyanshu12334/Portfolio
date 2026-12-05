@@ -1,4 +1,5 @@
-import { GitHubIcon, InstagramIcon, LinkedInIcon } from './SocialIcons';
+import { SiGmail } from 'react-icons/si';
+import { GitHubIcon, XIcon, LinkedInIcon } from './SocialIcons';
 
 export default function Footer() {
   return (
@@ -32,6 +33,12 @@ export default function Footer() {
           <h4 className="footer__title">Connect</h4>
           <div className="footer__socials">
             <a
+              href="mailto:suyalpriyanshu2@gmail.com"
+              aria-label="Gmail"
+            >
+              <SiGmail size={20} color="#EA4335" aria-hidden="true" />
+            </a>
+            <a
               href="https://www.linkedin.com/in/priyanshu-suyal-5732b224a/"
               target="_blank"
               rel="noopener noreferrer"
@@ -45,15 +52,15 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label="GitHub"
             >
-              <GitHubIcon size={20} color="#f0f6fc" />
+              <GitHubIcon size={20} color="#FFFFFF" />
             </a>
             <a
-              href="https://www.instagram.com/priyanshu_suyal_?igsi=MW54MmNqYzhyeTlpOA=="
+              href="https://x.com/PriyanshuSuyal8"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram"
+              aria-label="X (Twitter)"
             >
-              <InstagramIcon size={20} />
+              <XIcon size={20} color="#FFFFFF" />
             </a>
           </div>
         </div>
