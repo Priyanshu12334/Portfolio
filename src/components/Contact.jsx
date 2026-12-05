@@ -72,10 +72,12 @@ export default function Contact() {
 
           <div className="contact__card reveal">
             <div className="contact__details">
-              <h3 className="contact__heading">Let's Connect</h3>
-              <p className="contact__subtext">
-                I am open to full-time software development roles, internships, and project collaborations. Feel free to reach out via email, phone, or social profiles.
-              </p>
+              <div className="contact__intro">
+                <h3 className="contact__heading">Let's Connect</h3>
+                <p className="contact__subtext">
+                  I am open to full-time software development roles, internships, and project collaborations. Feel free to reach out via email, phone, or social profiles.
+                </p>
+              </div>
 
               <div className="contact__grid">
                 <a href="mailto:suyalpriyanshu2@gmail.com" className="contact__item-card">
@@ -166,7 +168,7 @@ export default function Contact() {
                   <textarea
                     id="contact-message"
                     name="message"
-                    rows={5}
+                    rows={3}
                     maxLength={5000}
                     required
                   />

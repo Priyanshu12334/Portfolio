@@ -1527,7 +1527,7 @@ section[id] {
 }
 
 .dsa-count {
-  font-size: 2rem;
+  font-size: 1.6rem;
   font-weight: 800;
   color: var(--text-primary);
   letter-spacing: -0.03em;
@@ -1584,6 +1584,27 @@ section[id] {
   font-weight: 700;
   margin-bottom: 0.6rem;
   letter-spacing: -0.03em;
+}
+
+.contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact__details .contact__grid {
+  margin-bottom: 0;
+}
+
+.contact__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.contact__intro .contact__heading,
+.contact__intro .contact__subtext {
+  margin-bottom: 0;
 }
 
 .contact__subtext {
@@ -1685,19 +1706,21 @@ section[id] {
 }
 
 .contact__socials-row .social-icon {
-  width: 32px;
-  height: 32px;
-  background: none;
-  border: none;
+  width: auto;
+  height: auto;
+  padding: 0.625rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
   box-shadow: none;
-  transition: transform var(--transition-normal);
+  transition: border-color var(--transition-normal), transform var(--transition-normal);
 }
 
 .contact__socials-row .social-icon:hover {
-  background: none;
-  border-color: transparent;
+  background-color: var(--bg-secondary);
+  border-color: var(--border-accent);
   box-shadow: none;
-  transform: translateY(-2px) scale(1.1);
+  transform: translateY(-2px);
 }
 
 .contact__message {

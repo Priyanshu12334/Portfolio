@@ -69,26 +69,10 @@ const projects = [
     image: whatIfImg,
     tech: ['React', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'grok api', 'REST API', 'JWT Auth'],
     features: [
-      {
-        title: 'Daily Live Polls',
-        description: 'Global daily questions with real-time vote aggregation and AI outcome insights.',
-      },
-      {
-        title: 'Streak Tracking',
-        description: 'Gamified daily participation streaks to boost user retention.',
-      },
-      {
-        title: 'Curated Universes',
-        description: 'Instant search and genre filtering across Cinema, Anime, Science, and History.',
-      },
-      {
-        title: 'Ask AI Engine',
-        description: 'Custom prompt interface generating structured outcomes for user-submitted scenarios.',
-      },
-      {
-        title: 'Auth & History',
-        description: 'Secure user authentication with saved recent activity and responsive UI.',
-      },
+      'Global daily questions with dynamic vote aggregation and AI outcome insights.',
+      'Gamified daily participation streaks to boost user retention.',
+      'Instant search and genre filtering across Cinema, Anime, Science, and History.',
+      'Custom prompt interface generating structured outcomes for user-submitted scenarios.',
     ],
     liveUrl: 'https://what-if-ask.vercel.app',
     githubUrl: 'https://github.com/Priyanshu12334/what-if',

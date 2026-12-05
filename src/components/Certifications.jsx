@@ -28,7 +28,7 @@ const CERTIFICATIONS_LIST = [
   {
     id: 'aws-cloud-practitioner-essentials',
     name: 'AWS Cloud Practitioner Essentials',
-    issuer: 'Amazon Web Services (AWS)',
+    issuer: 'Amazon Web Services',
     url: CERTIFICATES_FOLDER_URL,
   },
 ];

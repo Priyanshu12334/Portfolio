@@ -9,7 +9,7 @@ const COMMANDS = {
   contact: 'Email: suyalpriyanshu2@gmail.com | Phone: +91 8006084643 | Location: India',
   experience: 'Work Experience: Full Stack Developer Intern at The Entrepreneurship Network (Remote) | Jul 2026 – Oct 2026 — built React, Node.js, Express & MongoDB apps with JWT/RBAC authentication.',
   education: 'Education: B.Tech in Computer Science & Engineering (2022 – 2026) at Graphic Era Hill University, Bhimtal | CGPA: 7.35 / 10.',
-  certifications: 'Certifications: Full Stack Web Development (Udemy), SQL Bootcamp (Udemy), Front-End Software Engineering Job Simulation (Forage), AWS Cloud Practitioner Essentials (AWS).',
+  certifications: 'Certifications: Full Stack Web Development (Udemy), SQL Bootcamp (Udemy), Front-End Software Engineering Job Simulation (Forage), AWS Cloud Practitioner Essentials.',
   whoami: 'Priyanshu Suyal\nFull Stack Developer | B.Tech CSE Graduate\nFocused on Backend Development & AI Integrations.\nOpen to Software Development Opportunities.',
 };
 
