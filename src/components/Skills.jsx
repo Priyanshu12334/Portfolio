@@ -28,6 +28,7 @@ import {
   SiGoogle,
 } from 'react-icons/si';
 import { Code2, DatabaseZap, KeyRound, Network, ShieldCheck } from 'lucide-react';
+import langgraphIcon from '../assets/icons/langgraph.svg';
 
 const GroqIcon = ({ className, style }) => (
   <svg className={className} style={style} viewBox="0 0 33 33" aria-hidden="true">
@@ -56,6 +57,7 @@ const skillIcons = {
   'OAuth 2.0': { icon: SiGoogle, color: '#4285F4' },
   'Groq API': { icon: GroqIcon, color: '#f43e01' },
   LangChain: { icon: SiLangchain, color: '#1C3C3C' },
+  LangGraph: { icon: langgraphIcon, color: '#7FC8FF' },
   RAG: { icon: DatabaseZap, color: '#8b5cf6' },
   'LLM API Integration': { icon: Network, color: '#a1a1aa' },
   'Prompt Engineering': { icon: Sparkles, color: '#A78BFA' },
@@ -106,7 +108,7 @@ const skillCategories = [
   {
     title: 'AI / GenAI Integrations',
     icon: <Zap size={18} />,
-    skills: ['Gemini API', 'Groq API', 'LLM API Integration', 'LangChain', 'RAG', 'Prompt Engineering'],
+    skills: ['Gemini API', 'Groq API', 'LangChain', 'LangGraph', 'RAG', 'Prompt Engineering'],
   },
 ];
 
@@ -131,7 +133,11 @@ export default function Skills() {
                   const { icon: SkillIcon, color } = skillIcons[skill] ?? skillIcons.default;
                   return (
                     <span key={skill} className="skill-badge skill-badge--compact">
-                      <SkillIcon className="skill-badge__icon" style={{ color }} aria-hidden="true" />
+                      {typeof SkillIcon === 'string' ? (
+                        <img src={SkillIcon} className="skill-badge__icon" alt="" aria-hidden="true" />
+                      ) : (
+                        <SkillIcon className="skill-badge__icon" style={{ color }} aria-hidden="true" />
+                      )}
                       {skill}
                     </span>
                   );
