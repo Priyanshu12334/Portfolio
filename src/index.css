@@ -381,7 +381,7 @@ section[id] {
 .hero__title {
   display: flex;
   flex-direction: column;
-  font-size: clamp(2.2rem, 7.2vw, 4.1rem);
+  font-size: clamp(2.1rem, 6.9vw, 3.9rem);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1.0;
@@ -2261,7 +2261,7 @@ section[id] {
   }
 
   .hero__title {
-    font-size: clamp(1.85rem, 11vw, 2.8rem);
+    font-size: clamp(1.8rem, 10.5vw, 2.7rem);
   }
 
   .hero__description {
