@@ -399,7 +399,7 @@ section[id] {
 }
 
 .hero__description {
-  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  font-size: clamp(0.95rem, 2.3vw, 1.05rem);
   color: var(--text-secondary);
   max-width: 540px;
   width: 100%;
@@ -507,7 +507,7 @@ section[id] {
   height: clamp(160px, 20vw, 230px);
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid rgba(59, 130, 246, 0.55);
+  border: 2px solid rgba(59, 130, 246, 0.55);
   background-color: var(--bg-card);
   box-shadow: var(--shadow-md);
   transition: box-shadow var(--transition-slow);
@@ -760,8 +760,7 @@ section[id] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  column-gap: 26px;
-  row-gap: 30px;
+  gap: 48px;
   width: 100%;
   max-width: 1080px;
   margin: 0 auto;
@@ -905,8 +904,32 @@ section[id] {
 }
 
 @media screen and (min-width: 1025px) {
+  .hero__right {
+    padding-top: 36px;
+  }
+
+  .hero__right > .hero__image-wrapper > .hero__image-container {
+    width: 210px;
+    height: 210px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    border-radius: 50%;
+    margin-top: 0;
+    transform: none;
+  }
+
+  .hero__right > .hero__image-wrapper > .hero__image-container .hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero__description {
+    max-width: 490px;
+  }
+
   .projects__grid {
-    column-gap: 26px;
+    gap: 48px;
   }
 
   .project__img-container {
@@ -2206,6 +2229,12 @@ section[id] {
   }
 }
 
+@media screen and (min-width: 769px) {
+  .hero__content {
+    padding-top: 40px;
+  }
+}
+
 @media screen and (max-width: 992px) {
   .skills__grid--compact {
     grid-template-columns: repeat(2, 1fr);
@@ -2292,8 +2321,10 @@ section[id] {
   }
 
   .hero__buttons .btn {
-    width: 100%;
+    width: auto;
     max-width: 100%;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.85rem;
   }
 
   .hero__availability {
@@ -2335,7 +2366,7 @@ section[id] {
 
   .projects__grid {
     grid-template-columns: 1fr;
-    row-gap: 30px;
+    gap: 28px;
   }
 
   .skills__grid--compact {
@@ -2795,7 +2826,20 @@ section[id] {
   }
 }
 
-/* ==================== REDUCED MOTION ==================== */
+/* Keep the hero title on one line on narrow screens. */
+@media screen and (max-width: 639px) {
+  .hero__title {
+    display: block;
+    font-size: clamp(1.15rem, 6vw, 1.65rem);
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+
+  .hero__title-line {
+    display: inline;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     transition-duration: 0.01ms;

@@ -16,7 +16,7 @@ export default function Hero() {
 
           {/* Main title */}
           <h1 className="hero__title">
-            <span className="hero__title-line">FULL STACK</span>
+            <span className="hero__title-line">FULL STACK</span>{' '}
             <span className="hero__title-line hero__title-accent">DEVELOPER</span>
           </h1>
 
