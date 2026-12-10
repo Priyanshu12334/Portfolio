@@ -111,11 +111,11 @@ export default function Terminal() {
 
   const scrollToSection = (id) => {
     const sectionEl = document.getElementById(id);
-    if (sectionEl && typeof sectionEl.scrollIntoView === 'function') {
-      sectionEl.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
+    if (!sectionEl) return;
+    if (window.lenis) {
+      window.lenis.scrollTo(sectionEl, { offset: -80 });
+    } else if (typeof sectionEl.scrollIntoView === 'function') {
+      sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 

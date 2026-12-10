@@ -58,7 +58,7 @@ export default function Hero() {
                 className="social-icon"
                 aria-label="LinkedIn Profile"
               >
-                <LinkedInIcon size={20} color="#0A66C2" />
+                <LinkedInIcon size={24} color="#0A66C2" />
               </a>
               <a
                 href="https://github.com/Priyanshu12334"
@@ -67,7 +67,7 @@ export default function Hero() {
                 className="social-icon"
                 aria-label="GitHub Profile"
               >
-                <GitHubIcon size={20} color="#FFFFFF" />
+                <GitHubIcon size={24} color="#FFFFFF" />
               </a>
               <a
                 href="https://x.com/PriyanshuSuyal8"
@@ -76,7 +76,7 @@ export default function Hero() {
                 className="social-icon"
                 aria-label="X (Twitter)"
               >
-                <XIcon size={20} color="#FFFFFF" />
+                <XIcon size={24} color="#FFFFFF" />
               </a>
             </div>
           </div>

@@ -36,7 +36,7 @@ export default function Footer() {
               href="mailto:suyalpriyanshu2@gmail.com"
               aria-label="Gmail"
             >
-              <SiGmail size={20} color="#EA4335" aria-hidden="true" />
+              <SiGmail size={24} color="#EA4335" aria-hidden="true" />
             </a>
             <a
               href="https://www.linkedin.com/in/priyanshu-suyal-5732b224a/"
@@ -44,7 +44,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label="LinkedIn"
             >
-              <LinkedInIcon size={20} color="#0A66C2" />
+              <LinkedInIcon size={24} color="#0A66C2" />
             </a>
             <a
               href="https://github.com/Priyanshu12334"
@@ -52,7 +52,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label="GitHub"
             >
-              <GitHubIcon size={20} color="#FFFFFF" />
+              <GitHubIcon size={24} color="#FFFFFF" />
             </a>
             <a
               href="https://x.com/PriyanshuSuyal8"
@@ -60,7 +60,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label="X (Twitter)"
             >
-              <XIcon size={20} color="#FFFFFF" />
+              <XIcon size={24} color="#FFFFFF" />
             </a>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -24,6 +25,20 @@ export default function App() {
       window.history.replaceState(null, '', window.location.pathname);
     }
 
+    // Lightweight smooth scroll (lenis) with subtle inertia; disabled for reduced motion
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lenis;
+    let rafId;
+    if (!prefersReducedMotion) {
+      lenis = new Lenis({ duration: 0.65, wheelMultiplier: 1.15 });
+      window.lenis = lenis;
+      const raf = (time) => {
+        lenis.raf(time);
+        rafId = requestAnimationFrame(raf);
+      };
+      rafId = requestAnimationFrame(raf);
+    }
+
     // Scroll reveal observer
     const observer = new IntersectionObserver(
       (entries) => {
@@ -42,7 +57,14 @@ export default function App() {
     const revealElements = document.querySelectorAll('.reveal');
     revealElements.forEach((el) => observer.observe(el));
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+      if (lenis) {
+        lenis.destroy();
+        delete window.lenis;
+      }
+    };
   }, []);
 
   return (

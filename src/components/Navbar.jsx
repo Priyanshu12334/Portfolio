@@ -86,7 +86,8 @@ export default function Navbar() {
     const targetId = href.substring(1);
 
     if (targetId === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.lenis) window.lenis.scrollTo(0);
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
       setActiveSection('home');
       if (window.location.hash) {
         window.history.pushState(null, '', window.location.pathname);
@@ -96,7 +97,8 @@ export default function Navbar() {
 
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
+      if (window.lenis) window.lenis.scrollTo(targetElement, { offset: -80 });
+      else targetElement.scrollIntoView({ behavior: 'smooth' });
       window.history.pushState(null, '', href);
       setActiveSection(targetId);
     }

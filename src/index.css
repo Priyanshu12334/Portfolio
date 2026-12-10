@@ -1,5 +1,6 @@
-/* ==================== PREMIUM DARK THEME — FULL STACK DEVELOPER PORTFOLIO ==================== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+html {
+  scroll-padding-top: 80px;
+}
 
 :root {
   /* Colors */
@@ -408,6 +409,52 @@ section[id] {
   overflow-wrap: break-word;
 }
 
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero__greeting { animation: heroFadeUp 0.4s ease-out both; animation-delay: 0ms; }
+.hero__title { animation: heroFadeUp 0.4s ease-out both; animation-delay: 80ms; }
+.hero__description { animation: heroFadeUp 0.4s ease-out both; animation-delay: 160ms; }
+.hero__buttons { animation: heroFadeUp 0.4s ease-out both; animation-delay: 240ms; }
+
+/* Interactive micro-hovers */
+.hero__buttons .btn--primary svg { transition: transform 0.2s ease; }
+.hero__buttons .btn--primary:hover svg { transform: translateX(4px); }
+.hero__buttons .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hero__social-links .social-icon:hover {
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.18);
+}
+
+/* Terminal polish */
+.hero__terminal-pill {
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.hero__terminal-pill:hover {
+  transform: translateY(-1px);
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__greeting, .hero__title, .hero__description, .hero__buttons {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero__buttons .btn--primary svg,
+  .hero__buttons .btn,
+  .hero__social-links .social-icon,
+  .hero__terminal-pill {
+    transition: none !important;
+  }
+}
+
 .hero__buttons {
   display: flex;
   flex-wrap: wrap;
@@ -468,7 +515,7 @@ section[id] {
 
 .hero__social-links {
   display: flex;
-  gap: 8px;
+  gap: 16px;
 }
 
 .hero__social-links .social-icon {
@@ -2115,7 +2162,7 @@ section[id] {
 }
 
 .footer__socials {
-  gap: 8px;
+  gap: 16px;
 }
 
 .footer__socials a {
