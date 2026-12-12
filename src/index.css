@@ -730,6 +730,48 @@ section[id] {
   overflow: hidden;
 }
 
+.hero::before,
+.contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hero::before {
+  mask-image:
+    linear-gradient(to bottom, black 40%, transparent 100%),
+    radial-gradient(ellipse 80% 100% at 50% 50%, black, transparent 70%);
+  -webkit-mask-image:
+    linear-gradient(to bottom, black 40%, transparent 100%),
+    radial-gradient(ellipse 80% 100% at 50% 50%, black, transparent 70%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+.contact::before {
+  mask-image:
+    linear-gradient(to top, black 30%, transparent 100%),
+    radial-gradient(ellipse 80% 100% at 50% 50%, black, transparent 70%);
+  -webkit-mask-image:
+    linear-gradient(to top, black 30%, transparent 100%),
+    radial-gradient(ellipse 80% 100% at 50% 50%, black, transparent 70%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+@media (max-width: 768px) {
+  .hero::before,
+  .contact::before {
+    background-size: 32px 32px;
+  }
+}
+
 .about__wrapper {
   max-width: 760px;
   width: 100%;
@@ -1625,6 +1667,8 @@ section[id] {
   width: 100%;
   margin: 0 auto;
   text-align: left;
+  position: relative;
+  z-index: 1;
 }
 
 .contact__card {

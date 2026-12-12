@@ -14,7 +14,7 @@ const projects = [
     problem: 'Following up with leads from Google Sheets is repetitive and makes it difficult to personalize outreach while keeping track of drafts and review.',
     solution: 'LeadFlow converts Google Sheets leads into personalized Gemini-generated Gmail drafts with per-user quotas and draft tracking. All emails require human review before sending.',
     image: leadFlowImg,
-    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'React Router', 'Axios', 'Node.js', 'Express', 'Google APIs', 'Gemini API', 'PostgreSQL', 'Prisma 7', 'Google OAuth 2.0', 'Encrypted Refresh Tokens'],
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express.js','REST APIs', 'Gmail API', 'Google Sheets API', 'Gemini API', 'PostgreSQL', 'Prisma', 'Google OAuth 2.0', 'Docker'],
     features: [
       'Imports lead data from Google Sheets',
       'Generates personalized Gmail drafts with Gemini AI',
@@ -32,7 +32,7 @@ const projects = [
     problem: 'Teams needed a unified platform to create, assign, track, and manage tasks across members with real-time updates and role-based access.',
     solution: 'Built a full-stack collaborative task management system with real-time sync, role-based access control, visual analytics, and AI-powered task assistance.',
     image: TaskPilot,
-    tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Redis', 'Recharts', 'Tailwind CSS', 'REST API', 'Socket.io', 'JWT Auth', 'RBAC', 'Docker', 'Gemini API'],
+    tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Redis', 'Recharts', 'Tailwind CSS', 'REST APIs', 'Socket.io', 'JWT Auth', 'RBAC', 'Docker', 'Gemini API'],
     features: [
       'Real-time task updates via Socket.IO',
       'Role-based access control (RBAC)',
@@ -50,7 +50,7 @@ const projects = [
     problem: 'Medical reports are complex and inaccessible for most users, and personal health tracking is fragmented across multiple tools.',
     solution: 'Built an AI-powered health companion that simplifies medical reports, provides nutrition insights, and enables personal health tracking in one place.',
     image: aiHealthImg,
-    tech: ['React', 'Node.js', 'Express.js', 'Groq API', 'Tailwind CSS', 'Recharts', 'MongoDB', 'Mongoose', 'REST API', 'JWT Auth'],
+    tech: ['React', 'Node.js', 'Express.js', 'Groq API', 'Tailwind CSS', 'Recharts', 'MongoDB', 'Mongoose', 'REST APIs', 'JWT Auth'],
     features: [
       'AI medical report simplification via Groq API',
       'Nutrition insights & health tracking',
@@ -67,7 +67,7 @@ const projects = [
     problem: 'Traditional trivia and polling apps lack depth, daily engagement hooks, and dynamic personalization for exploring hypothetical scenarios.',
     solution: 'Built an interactive full-stack platform combining daily community polls, streak tracking, curated scenario universes, and an AI engine that generates reasoned outcomes for custom user-submitted "what-if" questions.',
     image: whatIfImg,
-    tech: ['React', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'grok api', 'REST API', 'JWT Auth'],
+    tech: ['React', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'grok api', 'REST APIs', 'JWT Auth'],
     features: [
       'Global daily questions with dynamic vote aggregation and AI outcome insights.',
       'Gamified daily participation streaks to boost user retention.',
