@@ -34,7 +34,7 @@ export default function Hero() {
               href="https://drive.google.com/drive/folders/1DP1ovY8CbLc8TlqwrJqB-wwx6JzftZz9"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn--outline"
+              className="btn btn--outline hero__resume-button"
             >
               <Download size={18} />
               <span>Download Resume</span>

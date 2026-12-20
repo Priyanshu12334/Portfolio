@@ -15,6 +15,7 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isNavHidden, setIsNavHidden] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const menuRef = useRef(null);
   const toggleRef = useRef(null);
@@ -33,26 +34,46 @@ export default function Navbar() {
   }, [activeSection]);
 
   useEffect(() => {
+    let frame = 0;
+    let previousY = window.scrollY;
     const updateScrollState = () => {
+      frame = 0;
+      const currentY = window.scrollY;
       const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setIsScrolled(window.scrollY > 20);
-      setScrollProgress(scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0);
+      setIsScrolled(currentY > 20);
+      setScrollProgress(scrollableHeight > 0 ? currentY / scrollableHeight : 0);
+      if (currentY < 100) setActiveSection('home');
+
+      if (currentY < 80 || isMenuOpen) {
+        setIsNavHidden(false);
+      } else if (Math.abs(currentY - previousY) > 10) {
+        setIsNavHidden(currentY > previousY);
+      }
+      previousY = currentY;
     };
 
     updateScrollState();
-    window.addEventListener('scroll', updateScrollState, { passive: true });
+    const handleScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateScrollState);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', updateScrollState);
     return () => {
-      window.removeEventListener('scroll', updateScrollState);
+      window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', updateScrollState);
+      if (frame) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [isMenuOpen]);
 
   useEffect(() => {
     const sections = navItems
       .map(item => document.getElementById(item.href.substring(1)))
       .filter(Boolean);
     const observer = new IntersectionObserver((entries) => {
+      if (window.scrollY < 100) {
+        setActiveSection('home');
+        return;
+      }
       const visibleSections = entries
         .filter(entry => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
@@ -132,7 +153,9 @@ export default function Navbar() {
   };
 
   return (
-    <header className={`header ${isScrolled ? 'header--scrolled' : ''}`} id="header">
+    <>
+      <span className="nav__scroll-progress" style={{ transform: `scaleX(${Math.min(1, Math.max(0, scrollProgress))})` }} aria-hidden="true" />
+      <header className={`header ${isScrolled ? 'header--scrolled' : ''} ${isNavHidden ? 'header--hidden' : ''}`} id="header">
       <nav className="nav container">
         <a href="#home" className="nav__logo" onClick={(e) => handleNavClick(e, '#home')}>
           <span className="nav__logo-text">Priyanshu </span>
@@ -187,7 +210,7 @@ export default function Navbar() {
           <span className="nav__toggle-line" />
         </button>
       </nav>
-      <span className="nav__scroll-progress" style={{ transform: `scaleX(${Math.min(1, Math.max(0, scrollProgress))})` }} aria-hidden="true" />
-    </header>
+      </header>
+    </>
   );
 }

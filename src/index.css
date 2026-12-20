@@ -228,6 +228,18 @@ section[id] {
   transform: translateY(-2px);
 }
 
+.hero__resume-button {
+  background-color: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.hero__resume-button:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
 .btn--small {
   padding: 0.5rem 1rem;
   font-size: 0.825rem;
@@ -254,15 +266,19 @@ section[id] {
 /* ==================== NAVBAR ==================== */
 .header {
   position: fixed;
-  top: 0;
+  top: 2px;
   left: 0;
   width: 100%;
   max-width: 100vw;
   height: var(--header-height);
   background-color: var(--bg-primary);
-  z-index: 1000;
+  z-index: 40;
   border-bottom: 1px solid var(--section-divider-color);
-  transition: background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease, backdrop-filter 260ms ease;
+  transition: transform 300ms ease-in-out, background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease, backdrop-filter 260ms ease;
+}
+
+.header.header--hidden {
+  transform: translateY(-100%);
 }
 
 .header.header--scrolled {
@@ -274,11 +290,12 @@ section[id] {
 }
 
 .nav__scroll-progress {
-  position: absolute;
+  position: fixed;
+  top: 0;
   left: 0;
-  right: 0;
-  bottom: 0;
+  width: 100%;
   height: 2px;
+  z-index: 50;
   transform-origin: left center;
   background: linear-gradient(90deg, rgba(59, 130, 246, 0.35), var(--accent-color));
   box-shadow: 0 0 8px rgba(59, 130, 246, 0.22);
