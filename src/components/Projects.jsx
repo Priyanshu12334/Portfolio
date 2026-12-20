@@ -32,7 +32,7 @@ const projects = [
     problem: 'Teams needed a unified platform to create, assign, track, and manage tasks across members with real-time updates and role-based access.',
     solution: 'Built a full-stack collaborative task management system with real-time sync, role-based access control, visual analytics, and AI-powered task assistance.',
     image: TaskPilot,
-    tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Redis', 'Recharts', 'Tailwind CSS', 'REST APIs', 'Socket.io', 'JWT Auth', 'RBAC', 'Docker', 'Gemini API'],
+    tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Redis', 'Tailwind CSS', 'REST APIs', 'Socket.io', 'JWT Auth', 'RBAC', 'Docker', 'Gemini API'],
     features: [
       'Real-time task updates via Socket.IO',
       'Role-based access control (RBAC)',
@@ -50,7 +50,7 @@ const projects = [
     problem: 'Medical reports are complex and inaccessible for most users, and personal health tracking is fragmented across multiple tools.',
     solution: 'Built an AI-powered health companion that simplifies medical reports, provides nutrition insights, and enables personal health tracking in one place.',
     image: aiHealthImg,
-    tech: ['React', 'Node.js', 'Express.js', 'Groq API', 'Tailwind CSS', 'Recharts', 'MongoDB', 'Mongoose', 'REST APIs', 'JWT Auth'],
+    tech: ['React', 'Node.js', 'Express.js', 'Groq API', 'Tailwind CSS', 'MongoDB', 'Mongoose', 'REST APIs', 'JWT Auth'],
     features: [
       'AI medical report simplification via Groq API',
       'Nutrition insights & health tracking',

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 
 const navItems = [
   { name: 'Home', href: '#home' },
@@ -14,25 +14,53 @@ const navItems = [
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const menuRef = useRef(null);
   const toggleRef = useRef(null);
+  const navListRef = useRef(null);
+  const [underline, setUnderline] = useState({ left: 0, width: 0 });
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = navItems.map(item => item.href.substring(1));
-      const scrollPosition = window.scrollY + 140;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i]);
-        if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(sections[i]);
-          break;
-        }
-      }
+  useLayoutEffect(() => {
+    const updateUnderline = () => {
+      const activeLink = navListRef.current?.querySelector('.nav__link.active');
+      if (activeLink) setUnderline({ left: activeLink.offsetLeft, width: activeLink.offsetWidth });
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    updateUnderline();
+    window.addEventListener('resize', updateUnderline);
+    return () => window.removeEventListener('resize', updateUnderline);
+  }, [activeSection]);
+
+  useEffect(() => {
+    const updateScrollState = () => {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setIsScrolled(window.scrollY > 20);
+      setScrollProgress(scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0);
+    };
+
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState);
+    return () => {
+      window.removeEventListener('scroll', updateScrollState);
+      window.removeEventListener('resize', updateScrollState);
+    };
+  }, []);
+
+  useEffect(() => {
+    const sections = navItems
+      .map(item => document.getElementById(item.href.substring(1)))
+      .filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      const visibleSections = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visibleSections.length) setActiveSection(visibleSections[0].target.id);
+    }, { rootMargin: '-30% 0px -60% 0px', threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
+
+    sections.forEach(section => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -84,11 +112,11 @@ export default function Navbar() {
     e.preventDefault();
     closeMenu();
     const targetId = href.substring(1);
+    setActiveSection(targetId);
 
     if (targetId === 'home') {
       if (window.lenis) window.lenis.scrollTo(0);
       else window.scrollTo({ top: 0, behavior: 'smooth' });
-      setActiveSection('home');
       if (window.location.hash) {
         window.history.pushState(null, '', window.location.pathname);
       }
@@ -100,12 +128,11 @@ export default function Navbar() {
       if (window.lenis) window.lenis.scrollTo(targetElement, { offset: -80 });
       else targetElement.scrollIntoView({ behavior: 'smooth' });
       window.history.pushState(null, '', href);
-      setActiveSection(targetId);
     }
   };
 
   return (
-    <header className="header" id="header">
+    <header className={`header ${isScrolled ? 'header--scrolled' : ''}`} id="header">
       <nav className="nav container">
         <a href="#home" className="nav__logo" onClick={(e) => handleNavClick(e, '#home')}>
           <span className="nav__logo-text">Priyanshu </span>
@@ -127,7 +154,11 @@ export default function Navbar() {
           <div className="nav__menu-header">
             <span className="nav__menu-label">Navigation</span>
           </div>
-          <ul className="nav__list">
+          <ul
+            className="nav__list"
+            ref={navListRef}
+            style={{ '--active-left': `${underline.left}px`, '--active-width': `${underline.width}px` }}
+          >
             {navItems.map(item => (
               <li key={item.name} className="nav__item">
                 <a
@@ -156,6 +187,7 @@ export default function Navbar() {
           <span className="nav__toggle-line" />
         </button>
       </nav>
+      <span className="nav__scroll-progress" style={{ transform: `scaleX(${Math.min(1, Math.max(0, scrollProgress))})` }} aria-hidden="true" />
     </header>
   );
 }
