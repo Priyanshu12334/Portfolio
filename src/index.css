@@ -232,6 +232,7 @@ section[id] {
   background-color: rgba(255, 255, 255, 0.06);
   border-color: rgba(255, 255, 255, 0.15);
   color: #fff;
+  text-decoration: none;
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
@@ -1313,6 +1314,18 @@ section[id] {
   min-height: 38px;
   padding: 0 0.75rem;
   font-size: 14px;
+}
+
+.project__links .btn--outline {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  text-decoration: none;
+}
+
+.project__links .btn--outline:hover {
+  background-color: rgba(255, 255, 255, 0.11);
+  border-color: rgba(59, 130, 246, 0.4);
 }
 
 /* ==================== SKILLS SECTION ==================== */
