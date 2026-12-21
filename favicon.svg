@@ -10,5 +10,5 @@
     letter-spacing="-16"
     text-anchor="middle"
     dominant-baseline="central"
-  >PS</text>
+  ><tspan fill="#FFFFFF">P</tspan>S</text>
 </svg>
