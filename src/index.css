@@ -284,10 +284,10 @@ section[id] {
 }
 
 .header.header--scrolled {
-  background-color: rgba(10, 10, 10, 0.75);
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
-  border-bottom-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(9, 9, 11, 0.6);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
@@ -325,7 +325,9 @@ section[id] {
   text-overflow: ellipsis;
 }
 
-.nav__logo-accent { color: var(--accent-color); }
+.nav__logo-text { color: #3b82f6; }
+.nav__logo-accent { color: #3b82f6; }
+.nav__logo-bracket { color: var(--text-secondary); }
 
 .nav__list {
   display: flex;

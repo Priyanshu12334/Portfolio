@@ -160,9 +160,8 @@ export default function Navbar() {
       <span className="nav__scroll-progress" style={{ transform: `scaleX(${Math.min(1, Math.max(0, scrollProgress))})` }} aria-hidden="true" />
       <header className={`header ${isScrolled ? 'header--scrolled' : ''} ${isNavHidden ? 'header--hidden' : ''}`} id="header">
       <nav className="nav container">
-        <a href="#home" className="nav__logo" onClick={(e) => handleNavClick(e, '#home')}>
-          <span className="nav__logo-text">Priyanshu </span>
-          <span className="nav__logo-accent">Suyal</span>
+        <a href="#home" className="nav__logo" aria-label="Priyanshu Suyal, home" title="Priyanshu Suyal" onClick={(e) => handleNavClick(e, '#home')}>
+          <span className="nav__logo-bracket" aria-hidden="true">&lt;</span><span className="nav__logo-text">P</span><span className="nav__logo-accent">S</span><span className="nav__logo-bracket" aria-hidden="true"> /&gt;</span>
         </a>
 
         <div
