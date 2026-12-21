@@ -274,7 +274,7 @@ section[id] {
   background-color: var(--bg-primary);
   z-index: 40;
   border-bottom: 1px solid var(--section-divider-color);
-  transition: transform 300ms ease-in-out, background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease, backdrop-filter 260ms ease;
+  transition: transform 300ms ease-out, background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease, backdrop-filter 260ms ease;
 }
 
 .header.header--hidden {
@@ -2470,8 +2470,12 @@ section[id] {
   }
 
   .hero__buttons {
-    flex-direction: column;
-    width: 100%;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: auto;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
   }
 
   .hero__buttons .btn {
@@ -2479,6 +2483,7 @@ section[id] {
     max-width: 100%;
     padding: 0.6rem 1.1rem;
     font-size: 0.85rem;
+    white-space: nowrap;
   }
 
   .hero__availability {
@@ -2986,6 +2991,29 @@ section[id] {
 
 /* Keep the hero title on one line on narrow screens. */
 @media screen and (max-width: 639px) {
+  .hero__buttons {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+
+  .hero__buttons .btn {
+    width: auto;
+    min-width: 0;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .hero__buttons .btn svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+  }
+
   .hero__title {
     display: block;
     font-size: clamp(1.15rem, 6vw, 1.65rem);

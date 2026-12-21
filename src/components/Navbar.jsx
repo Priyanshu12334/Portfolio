@@ -49,7 +49,7 @@ export default function Navbar() {
 
       if (currentY < 80 || isMenuOpen) {
         setIsNavHidden(false);
-      } else if (Math.abs(currentY - previousY) > 10) {
+      } else if (Math.abs(currentY - previousY) > 5) {
         setIsNavHidden(currentY > previousY);
       }
       previousY = currentY;
