@@ -126,7 +126,11 @@ export default function Skills() {
             <div key={cat.title} className="skills__card skills__card--compact reveal">
               <div className="skills__card-header">
                 <div className="skills__icon-wrapper">{cat.icon}</div>
-                <h3 className="skills__card-title">{cat.title}</h3>
+                <h3 className="skills__card-title">
+                  {cat.title === 'Databases & Query' || cat.title === 'DevOps & Tools' ? (
+                    <>{cat.title.split(' & ')[0]} <span style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>&amp;</span> {cat.title.split(' & ')[1]}</>
+                  ) : cat.title}
+                </h3>
               </div>
               <div className="skills__pills">
                 {cat.skills.map((skill) => {

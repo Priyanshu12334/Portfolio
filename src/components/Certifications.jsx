@@ -39,7 +39,7 @@ export default function Certifications() {
       <div className="container">
         <div className="section__header reveal">
           <span className="section__subtitle">Credentials & Achievements</span>
-          <h2 className="section__title">Certifications & Problem Solving</h2>
+          <h2 className="section__title">Certifications <span style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>&amp;</span> Problem Solving</h2>
         </div>
 
         <div className="certifications__grid-two">
@@ -85,7 +85,7 @@ export default function Certifications() {
               <div className="cert-card-two__icon">
                 <Code2 size={22} />
               </div>
-              <h3 className="cert-card-two__title">DSA & Problem Solving</h3>
+              <h3 className="cert-card-two__title">DSA <span style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>&amp;</span> Problem Solving</h3>
             </div>
 
             <div className="cert-card-two__body">
