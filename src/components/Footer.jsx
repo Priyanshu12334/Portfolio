@@ -11,7 +11,7 @@ export default function Footer() {
             <span className="nav__logo-accent">Suyal</span>
           </a>
           <p className="footer__desc">
-            Full Stack Developer building modern web applications, backend systems, and exploring AI-powered solutions.
+            Full Stack Developer building modern web applications, scalable backend systems, and AI-powered solutions.
           </p>
         </div>
 
