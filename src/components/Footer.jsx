@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="footer__container container">
         <div className="footer__brand">
           <a href="#home" className="footer__logo">
-            <span>Priyanshu </span>
+            <span className="nav__logo-accent">Priyanshu </span>
             <span className="nav__logo-accent">Suyal</span>
           </a>
           <p className="footer__desc">
