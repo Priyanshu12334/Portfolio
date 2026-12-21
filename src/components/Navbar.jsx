@@ -6,8 +6,6 @@ const navItems = [
   { name: 'Projects', href: '#projects' },
   { name: 'Skills', href: '#skills' },
   { name: 'Experience', href: '#experience' },
-  { name: 'Education', href: '#education' },
-  { name: 'Certifications', href: '#certifications' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -25,7 +23,12 @@ export default function Navbar() {
   useLayoutEffect(() => {
     const updateUnderline = () => {
       const activeLink = navListRef.current?.querySelector('.nav__link.active');
-      if (activeLink) setUnderline({ left: activeLink.offsetLeft, width: activeLink.offsetWidth });
+      if (activeLink) {
+        setUnderline({
+          left: activeLink.offsetLeft,
+          width: activeLink.classList.contains('nav__link--contact') ? 0 : activeLink.offsetWidth,
+        });
+      }
     };
 
     updateUnderline();
@@ -186,7 +189,7 @@ export default function Navbar() {
               <li key={item.name} className="nav__item">
                 <a
                   href={item.href}
-                  className={`nav__link ${activeSection === item.href.substring(1) ? 'active' : ''}`}
+                  className={`nav__link ${item.name === 'Contact' ? 'nav__link--contact' : ''} ${activeSection === item.href.substring(1) ? 'active' : ''}`}
                   aria-current={activeSection === item.href.substring(1) ? 'location' : undefined}
                   onClick={(e) => handleNavClick(e, item.href)}
                 >

@@ -349,6 +349,23 @@ section[id] {
 
 .nav__link.active { color: var(--text-primary); }
 
+@media screen and (min-width: 769px) {
+  .nav__link--contact {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 9999px;
+    padding: 0.375rem 1rem;
+  }
+
+  .nav__link--contact:hover,
+  .nav__link--contact.active {
+    color: #60a5fa;
+    border-color: rgba(59, 130, 246, 0.5);
+    background: rgba(59, 130, 246, 0.1);
+  }
+}
+
 .nav__list::after {
   position: absolute;
   bottom: -4px;
