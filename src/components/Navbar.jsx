@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { SiGmail } from 'react-icons/si';
 import { GitHubIcon, LinkedInIcon, XIcon } from './SocialIcons';
@@ -15,37 +15,17 @@ const navItems = [
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState(() => {
+    const hashSection = window.location.hash.slice(1);
+    return navItems.some(item => item.href.slice(1) === hashSection) ? hashSection : 'home';
+  });
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const menuRef = useRef(null);
   const toggleRef = useRef(null);
-  const navListRef = useRef(null);
   const scrollSpyLockRef = useRef(false);
   const scrollUnlockTimerRef = useRef(0);
   const scrollFallbackTimerRef = useRef(0);
-  const [underline, setUnderline] = useState({ left: 0, width: 0 });
-
-  useLayoutEffect(() => {
-    const updateUnderline = () => {
-      const activeLink = navListRef.current?.querySelector('.nav__link.active');
-      if (activeLink && !activeLink.classList.contains('nav__link--contact')) {
-        setUnderline({
-          left: activeLink.offsetLeft,
-          width: activeLink.offsetWidth,
-        });
-      }
-    };
-
-    updateUnderline();
-    window.addEventListener('resize', updateUnderline);
-    document.fonts?.ready.then(updateUnderline);
-    document.fonts?.addEventListener?.('loadingdone', updateUnderline);
-    return () => {
-      window.removeEventListener('resize', updateUnderline);
-      document.fonts?.removeEventListener?.('loadingdone', updateUnderline);
-    };
-  }, [activeSection, theme]);
 
   useEffect(() => {
     let frame = 0;
@@ -218,7 +198,6 @@ export default function Navbar() {
           </div>
           <ul
             className="nav__list"
-            ref={navListRef}
           >
             {navItems.map(item => (
               <li key={item.name} className="nav__item">
@@ -232,7 +211,6 @@ export default function Navbar() {
                 </a>
               </li>
             ))}
-            <li className={`nav__active-indicator ${activeSection === 'contact' ? 'is-hidden' : ''}`} aria-hidden="true" style={{ transform: `translateX(${underline.left}px)`, width: `${underline.width}px` }} />
             <li className="nav__item nav__item--theme">
               <button className="nav__theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
                 <span className="nav__theme-icon" key={theme} aria-hidden="true">

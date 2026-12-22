@@ -6,7 +6,16 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__container container">
         <div className="footer__brand">
-          <a href="#home" className="footer__logo">
+          <a
+            href="#home"
+            className="footer__logo"
+            aria-label="Go to home"
+            onClick={(event) => {
+              event.preventDefault();
+              if (window.lenis) window.lenis.scrollTo(0);
+              else window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          >
             <span className="footer__name-primary">Priyanshu </span>
             <span className="footer__name-secondary">Suyal</span>
           </a>
