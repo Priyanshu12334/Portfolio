@@ -1,5 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { Sun, Moon } from 'lucide-react';
+import { SiGmail } from 'react-icons/si';
+import { GitHubIcon, LinkedInIcon, XIcon } from './SocialIcons';
 
 const navItems = [
   { name: 'Home', href: '#home' },
@@ -19,23 +21,31 @@ export default function Navbar() {
   const menuRef = useRef(null);
   const toggleRef = useRef(null);
   const navListRef = useRef(null);
+  const scrollSpyLockRef = useRef(false);
+  const scrollUnlockTimerRef = useRef(0);
+  const scrollFallbackTimerRef = useRef(0);
   const [underline, setUnderline] = useState({ left: 0, width: 0 });
 
   useLayoutEffect(() => {
     const updateUnderline = () => {
       const activeLink = navListRef.current?.querySelector('.nav__link.active');
-      if (activeLink) {
+      if (activeLink && !activeLink.classList.contains('nav__link--contact')) {
         setUnderline({
           left: activeLink.offsetLeft,
-          width: activeLink.classList.contains('nav__link--contact') ? 0 : activeLink.offsetWidth,
+          width: activeLink.offsetWidth,
         });
       }
     };
 
     updateUnderline();
     window.addEventListener('resize', updateUnderline);
-    return () => window.removeEventListener('resize', updateUnderline);
-  }, [activeSection]);
+    document.fonts?.ready.then(updateUnderline);
+    document.fonts?.addEventListener?.('loadingdone', updateUnderline);
+    return () => {
+      window.removeEventListener('resize', updateUnderline);
+      document.fonts?.removeEventListener?.('loadingdone', updateUnderline);
+    };
+  }, [activeSection, theme]);
 
   useEffect(() => {
     let frame = 0;
@@ -46,11 +56,34 @@ export default function Navbar() {
       const scrollableHeight = scrollHeight - clientHeight;
       setIsScrolled(currentY > 10);
       setScrollProgress(scrollableHeight > 0 ? scrollTop / scrollableHeight : 0);
-      if (currentY < 100) setActiveSection('home');
+      if (scrollSpyLockRef.current) return;
+
+      const sections = navItems
+        .map(item => document.getElementById(item.href.slice(1)))
+        .filter(Boolean);
+      if (!sections.length) return;
+
+      if (scrollTop + clientHeight >= scrollHeight - 2) {
+        setActiveSection('contact');
+        return;
+      }
+
+      const headerHeight = document.getElementById('header')?.getBoundingClientRect().height || 0;
+      const activationLine = headerHeight + 120;
+      const sectionAboveLine = sections
+        .filter(section => section.getBoundingClientRect().top <= activationLine)
+        .at(-1);
+      setActiveSection((sectionAboveLine || sections[0]).id);
     };
 
     updateScrollState();
     const handleScroll = () => {
+      if (scrollSpyLockRef.current) {
+        window.clearTimeout(scrollUnlockTimerRef.current);
+        scrollUnlockTimerRef.current = window.setTimeout(() => {
+          scrollSpyLockRef.current = false;
+        }, 180);
+      }
       if (!frame) frame = window.requestAnimationFrame(updateScrollState);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -63,22 +96,10 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sections = navItems
-      .map(item => document.getElementById(item.href.substring(1)))
-      .filter(Boolean);
-    const observer = new IntersectionObserver((entries) => {
-      if (window.scrollY < 100) {
-        setActiveSection('home');
-        return;
-      }
-      const visibleSections = entries
-        .filter(entry => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-      if (visibleSections.length) setActiveSection(visibleSections[0].target.id);
-    }, { rootMargin: '-30% 0px -60% 0px', threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
-
-    sections.forEach(section => observer.observe(section));
-    return () => observer.disconnect();
+    return () => {
+      window.clearTimeout(scrollUnlockTimerRef.current);
+      window.clearTimeout(scrollFallbackTimerRef.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -141,10 +162,19 @@ export default function Navbar() {
     closeMenu();
     const targetId = href.substring(1);
     setActiveSection(targetId);
+    scrollSpyLockRef.current = true;
+    window.clearTimeout(scrollUnlockTimerRef.current);
+    window.clearTimeout(scrollFallbackTimerRef.current);
+    scrollFallbackTimerRef.current = window.setTimeout(() => {
+      scrollSpyLockRef.current = false;
+    }, 1400);
 
     if (targetId === 'home') {
       if (window.lenis) window.lenis.scrollTo(0);
       else window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollUnlockTimerRef.current = window.setTimeout(() => {
+        scrollSpyLockRef.current = false;
+      }, 180);
       if (window.location.hash) {
         window.history.pushState(null, '', window.location.pathname);
       }
@@ -157,11 +187,14 @@ export default function Navbar() {
       else targetElement.scrollIntoView({ behavior: 'smooth' });
       window.history.pushState(null, '', href);
     }
+    scrollUnlockTimerRef.current = window.setTimeout(() => {
+      scrollSpyLockRef.current = false;
+    }, 180);
   };
 
   return (
     <>
-      <header className={`header ${isScrolled ? 'header--scrolled' : ''}`} id="header">
+      <header className={`header ${isScrolled ? 'header--scrolled' : ''} ${isMenuOpen ? 'header--menu-open' : ''}`} id="header">
       <span className="nav__scroll-progress" style={{ transform: `scaleX(${Math.min(1, Math.max(0, scrollProgress))})`, opacity: scrollProgress >= 0.01 ? 1 : 0 }} aria-hidden="true" />
       <nav className="nav container">
         <a href="#home" className="nav__logo" aria-label="Priyanshu Suyal, home" title="Priyanshu Suyal" onClick={(e) => handleNavClick(e, '#home')}>
@@ -186,7 +219,6 @@ export default function Navbar() {
           <ul
             className="nav__list"
             ref={navListRef}
-            style={{ '--active-left': `${underline.left}px`, '--active-width': `${underline.width}px` }}
           >
             {navItems.map(item => (
               <li key={item.name} className="nav__item">
@@ -200,6 +232,7 @@ export default function Navbar() {
                 </a>
               </li>
             ))}
+            <li className={`nav__active-indicator ${activeSection === 'contact' ? 'is-hidden' : ''}`} aria-hidden="true" style={{ transform: `translateX(${underline.left}px)`, width: `${underline.width}px` }} />
             <li className="nav__item nav__item--theme">
               <button className="nav__theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
                 <span className="nav__theme-icon" key={theme} aria-hidden="true">
@@ -209,6 +242,20 @@ export default function Navbar() {
               </button>
             </li>
           </ul>
+          <div className="nav__mobile-socials" aria-label="Social profiles">
+            <a href="mailto:suyalpriyanshu2@gmail.com" aria-label="Email">
+              <SiGmail size={24} color="#EA4335" aria-hidden="true" />
+            </a>
+            <a href="https://www.linkedin.com/in/priyanshu-suyal-5732b224a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+              <LinkedInIcon size={24} color="#0A66C2" />
+            </a>
+            <a href="https://github.com/Priyanshu12334" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+              <GitHubIcon size={24} color="currentColor" />
+            </a>
+            <a href="https://x.com/PriyanshuSuyal8" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+              <XIcon size={24} color="currentColor" />
+            </a>
+          </div>
         </div>
 
         <div className="nav__actions">
