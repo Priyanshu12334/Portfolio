@@ -64,19 +64,19 @@ export default function Hero() {
                 href="https://github.com/Priyanshu12334"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-icon"
+                className="social-icon social-icon--monochrome"
                 aria-label="GitHub Profile"
               >
-                <GitHubIcon size={24} color="#FFFFFF" />
+                <GitHubIcon size={24} color="currentColor" />
               </a>
               <a
                 href="https://x.com/PriyanshuSuyal8"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="social-icon"
+                className="social-icon social-icon--monochrome"
                 aria-label="X (Twitter)"
               >
-                <XIcon size={24} color="#FFFFFF" />
+                <XIcon size={24} color="currentColor" />
               </a>
             </div>
           </div>

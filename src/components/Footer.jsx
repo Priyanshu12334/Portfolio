@@ -7,8 +7,8 @@ export default function Footer() {
       <div className="footer__container container">
         <div className="footer__brand">
           <a href="#home" className="footer__logo">
-            <span className="nav__logo-accent">Priyanshu </span>
-            <span className="nav__logo-accent">Suyal</span>
+            <span className="footer__name-primary">Priyanshu </span>
+            <span className="footer__name-secondary">Suyal</span>
           </a>
           <p className="footer__desc">
             Full Stack Developer building modern web applications, scalable backend systems, and AI-powered solutions.
@@ -47,20 +47,22 @@ export default function Footer() {
               <LinkedInIcon size={24} color="#0A66C2" />
             </a>
             <a
+              className="social-icon--monochrome"
               href="https://github.com/Priyanshu12334"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
             >
-              <GitHubIcon size={24} color="#FFFFFF" />
+              <GitHubIcon size={24} color="currentColor" />
             </a>
             <a
+              className="social-icon--monochrome"
               href="https://x.com/PriyanshuSuyal8"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="X (Twitter)"
             >
-              <XIcon size={24} color="#FFFFFF" />
+              <XIcon size={24} color="currentColor" />
             </a>
           </div>
         </div>

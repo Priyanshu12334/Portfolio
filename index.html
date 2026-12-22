@@ -3,7 +3,22 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0b0d11" />
+  <script>
+    (() => {
+      let theme = 'dark';
+      try {
+        const savedTheme = window.localStorage.getItem('theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
+      } catch {}
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f8f7f4' : '#0b0d11';
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/favicon-v4.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32-v4.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v4.png" />
   <link rel="preload" as="image" href="/my-profile.webp" type="image/webp" fetchpriority="high" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Priyanshu Suyal - Full Stack Developer & MERN Stack Portfolio." />
@@ -13,15 +28,15 @@
   <meta property="og:url" content="https://priyanshusuyal.vercel.app/" />
   <meta property="og:title" content="Priyanshu Suyal — Full Stack Developer" />
   <meta property="og:description" content="Building modern full-stack applications and backend systems, with a focus on practical AI integrations." />
-  <meta property="og:image" content="https://priyanshusuyal.vercel.app/og-image.png?v=1" />
-  <meta property="og:image:secure_url" content="https://priyanshusuyal.vercel.app/og-image.png?v=1" />
+  <meta property="og:image" content="https://priyanshusuyal.vercel.app/og-image-v2.png?v=2" />
+  <meta property="og:image:secure_url" content="https://priyanshusuyal.vercel.app/og-image-v2.png?v=2" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Priyanshu Suyal — Full Stack Developer" />
   <meta name="twitter:description" content="Building modern full-stack applications and backend systems, with a focus on practical AI integrations." />
-  <meta name="twitter:image" content="https://priyanshusuyal.vercel.app/og-image.png?v=1" />
+  <meta name="twitter:image" content="https://priyanshusuyal.vercel.app/og-image-v2.png?v=2" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

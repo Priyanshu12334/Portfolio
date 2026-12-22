@@ -292,7 +292,7 @@ export default function Projects() {
                     rel="noopener noreferrer"
                     className="btn btn--small btn--outline"
                   >
-                    <SiGithub size={15} color="#f0f6fc" />
+                    <SiGithub size={15} color="currentColor" />
                     GitHub
                   </a>
                 </div>

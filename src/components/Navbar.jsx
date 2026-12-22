@@ -1,4 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import { Sun, Moon } from 'lucide-react';
 
 const navItems = [
   { name: 'Home', href: '#home' },
@@ -11,9 +12,9 @@ const navItems = [
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isNavHidden, setIsNavHidden] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const menuRef = useRef(null);
   const toggleRef = useRef(null);
@@ -38,21 +39,14 @@ export default function Navbar() {
 
   useEffect(() => {
     let frame = 0;
-    let previousY = window.scrollY;
     const updateScrollState = () => {
       frame = 0;
       const currentY = window.scrollY;
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setIsScrolled(currentY > 20);
-      setScrollProgress(scrollableHeight > 0 ? currentY / scrollableHeight : 0);
+      const { scrollHeight, clientHeight, scrollTop } = document.documentElement;
+      const scrollableHeight = scrollHeight - clientHeight;
+      setIsScrolled(currentY > 10);
+      setScrollProgress(scrollableHeight > 0 ? scrollTop / scrollableHeight : 0);
       if (currentY < 100) setActiveSection('home');
-
-      if (currentY < 80 || isMenuOpen) {
-        setIsNavHidden(false);
-      } else if (Math.abs(currentY - previousY) > 5) {
-        setIsNavHidden(currentY > previousY);
-      }
-      previousY = currentY;
     };
 
     updateScrollState();
@@ -66,7 +60,7 @@ export default function Navbar() {
       window.removeEventListener('resize', updateScrollState);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [isMenuOpen]);
+  }, []);
 
   useEffect(() => {
     const sections = navItems
@@ -132,6 +126,16 @@ export default function Navbar() {
 
   const closeMenu = () => setIsMenuOpen(false);
 
+  const toggleTheme = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      window.localStorage.setItem('theme', nextTheme);
+    } catch {}
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', nextTheme === 'light' ? '#f8f7f4' : '#0b0d11');
+    setTheme(nextTheme);
+  };
+
   const handleNavClick = (e, href) => {
     e.preventDefault();
     closeMenu();
@@ -157,8 +161,8 @@ export default function Navbar() {
 
   return (
     <>
-      <span className="nav__scroll-progress" style={{ transform: `scaleX(${Math.min(1, Math.max(0, scrollProgress))})` }} aria-hidden="true" />
-      <header className={`header ${isScrolled ? 'header--scrolled' : ''} ${isNavHidden ? 'header--hidden' : ''}`} id="header">
+      <header className={`header ${isScrolled ? 'header--scrolled' : ''}`} id="header">
+      <span className="nav__scroll-progress" style={{ transform: `scaleX(${Math.min(1, Math.max(0, scrollProgress))})`, opacity: scrollProgress >= 0.01 ? 1 : 0 }} aria-hidden="true" />
       <nav className="nav container">
         <a href="#home" className="nav__logo" aria-label="Priyanshu Suyal, home" title="Priyanshu Suyal" onClick={(e) => handleNavClick(e, '#home')}>
           <span className="nav__logo-bracket" aria-hidden="true">&lt;</span><span className="nav__logo-text">P</span><span className="nav__logo-accent">S</span><span className="nav__logo-bracket" aria-hidden="true"> /&gt;</span>
@@ -196,21 +200,36 @@ export default function Navbar() {
                 </a>
               </li>
             ))}
+            <li className="nav__item nav__item--theme">
+              <button className="nav__theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
+                <span className="nav__theme-icon" key={theme} aria-hidden="true">
+                  {theme === 'dark' ? <Sun size={18} strokeWidth={1.8} /> : <Moon size={18} strokeWidth={1.8} />}
+                </span>
+                <span className="nav__theme-label">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+              </button>
+            </li>
           </ul>
         </div>
 
-        <button
-          ref={toggleRef}
-          className={`nav__toggle ${isMenuOpen ? 'is-open' : ''}`}
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-navigation"
-        >
-          <span className="nav__toggle-line" />
-          <span className="nav__toggle-line" />
-          <span className="nav__toggle-line" />
-        </button>
+        <div className="nav__actions">
+          <button className="nav__theme-toggle nav__theme-toggle--mobile" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
+            <span className="nav__theme-icon" key={theme} aria-hidden="true">
+              {theme === 'dark' ? <Sun size={18} strokeWidth={1.8} /> : <Moon size={18} strokeWidth={1.8} />}
+            </span>
+          </button>
+          <button
+            ref={toggleRef}
+            className={`nav__toggle ${isMenuOpen ? 'is-open' : ''}`}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+          >
+            <span className="nav__toggle-line" />
+            <span className="nav__toggle-line" />
+            <span className="nav__toggle-line" />
+          </button>
+        </div>
       </nav>
       </header>
     </>
