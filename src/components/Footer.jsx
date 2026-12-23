@@ -43,9 +43,9 @@ export default function Footer() {
           <div className="footer__socials">
             <a
               href="mailto:suyalpriyanshu2@gmail.com"
-              aria-label="Gmail"
+              aria-label="Email"
             >
-              <SiGmail size={24} color="#EA4335" aria-hidden="true" />
+              <SiGmail size={18} color="currentColor" aria-hidden="true" />
             </a>
             <a
               href="https://www.linkedin.com/in/priyanshu-suyal-5732b224a/"
@@ -53,25 +53,23 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label="LinkedIn"
             >
-              <LinkedInIcon size={24} color="#0A66C2" />
+              <LinkedInIcon size={18} color="currentColor" />
             </a>
             <a
-              className="social-icon--monochrome"
               href="https://github.com/Priyanshu12334"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
             >
-              <GitHubIcon size={24} color="currentColor" />
+              <GitHubIcon size={18} color="currentColor" />
             </a>
             <a
-              className="social-icon--monochrome"
               href="https://x.com/PriyanshuSuyal8"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="X (Twitter)"
+              aria-label="X"
             >
-              <XIcon size={24} color="currentColor" />
+              <XIcon size={18} color="currentColor" />
             </a>
           </div>
         </div>

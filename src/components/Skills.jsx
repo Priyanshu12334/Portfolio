@@ -74,7 +74,7 @@ const skillIcons = {
   'Docker Compose': { icon: SiDocker, color: '#2496ed' },
   Postman: { icon: SiPostman, color: '#ff6c37' },
   'Redis Cloud': { icon: SiRedis, color: '#dc382d' },
-  Vercel: { icon: SiVercel, color: '#ffffff' },
+  Vercel: { icon: SiVercel, color: 'var(--neutral-tech-icon)' },
   Render: { icon: SiRender, color: '#46e3b7' },
   default: { icon: Code2, color: '#a1a1aa' },
 };

@@ -90,10 +90,20 @@ export default function Hero() {
               <img
                 src="/my-profile.webp"
                 alt="Priyanshu Suyal"
-                className="hero__img"
+                className="hero__img hero__img--dark"
                 width={480}
                 height={480}
                 fetchPriority="high"
+                loading="eager"
+                decoding="async"
+              />
+              <img
+                src="/profile-light.png"
+                alt=""
+                aria-hidden="true"
+                className="hero__img hero__img--light"
+                width={1254}
+                height={1254}
                 loading="eager"
                 decoding="async"
               />
