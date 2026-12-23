@@ -230,7 +230,7 @@ export default function Navbar() {
             <a href="https://github.com/Priyanshu12334" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
               <GitHubIcon size={24} color="currentColor" />
             </a>
-            <a href="https://x.com/PriyanshuSuyal8" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+            <a href="https://x.com/ps_commits" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
               <XIcon size={24} color="currentColor" />
             </a>
           </div>

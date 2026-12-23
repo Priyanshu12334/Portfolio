@@ -121,7 +121,7 @@ export default function Contact() {
                   <GitHubIcon size={20} color="currentColor" />
                 </a>
                 <a
-                  href="https://x.com/PriyanshuSuyal8"
+                  href="https://x.com/ps_commits"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="social-icon social-icon--monochrome"
