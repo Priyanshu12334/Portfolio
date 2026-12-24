@@ -1519,6 +1519,10 @@ html[data-theme="light"] .hero__img--light {
   letter-spacing: -0.02em;
 }
 
+html[data-theme="light"] .project__title {
+  color: #2563EB;
+}
+
 .project__tagline {
   font-size: 14px;
   color: var(--text-secondary);
@@ -1556,10 +1560,11 @@ html[data-theme="light"] .hero__img--light {
   white-space: nowrap;
   cursor: pointer;
   transition:
-    color 250ms ease,
-    background-color 250ms ease,
-    border-color 250ms ease,
-    box-shadow 250ms ease;
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
 }
 
 .amp {
@@ -1573,10 +1578,26 @@ html[data-theme="light"] .hero__img--light {
 
 .project__detail-button:hover,
 .project__detail-button.is-active {
-  color: var(--text-primary);
   background-color: rgba(59, 130, 246, 0.08);
-  border-color: var(--border-color);
-  box-shadow: 0 3px 10px rgba(59, 130, 246, 0.055);
+}
+
+.project__detail-button:hover {
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] .project__detail-button,
+html[data-theme="dark"] .project__detail-button:hover,
+html[data-theme="dark"] .project__detail-button.is-active {
+  color: #F1F5F9;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="light"] .project__detail-button,
+html[data-theme="light"] .project__detail-button:hover,
+html[data-theme="light"] .project__detail-button.is-active {
+  color: #1E293B;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.10);
 }
 
 .project__detail-button:focus-visible {
@@ -3917,4 +3938,25 @@ html[data-theme="light"] .cert-card-two__action .btn--outline:hover {
   border-color: rgba(15, 23, 42, 0.24);
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
   transform: translateY(-1px);
+}
+
+@media screen and (max-width: 768px) {
+  .project__img-container {
+    height: auto;
+    aspect-ratio: auto;
+    flex: 0 0 auto;
+    min-height: 0;
+  }
+
+  .project__img {
+    width: 100%;
+    height: auto;
+    object-fit: fill;
+    object-position: top;
+    transform: none;
+  }
+
+  .project__card:hover .project__img {
+    transform: none;
+  }
 }
