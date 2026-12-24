@@ -34,11 +34,10 @@ const projects = [
     image: TaskPilot,
     tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Redis', 'Tailwind CSS', 'REST APIs', 'Socket.io', 'JWT Auth', 'RBAC', 'Docker', 'Gemini API'],
     features: [
-      'Real-time task updates via Socket.IO',
-      'Role-based access control (RBAC)',
-      'Redis caching for performance',
-      'Dockerized deployment',
-      'Gemini AI task assistant',
+      'Real-time chat and notifications with Socket.IO',
+      'Role-based access with admin approval',
+      'Gemini AI task descriptions and briefs',
+      'Redis caching and Docker setup',
     ],
     liveUrl: 'https://taskpilot-ivory.vercel.app/',
     githubUrl: 'https://github.com/Priyanshu12334/taskpilot',
@@ -52,9 +51,9 @@ const projects = [
     image: aiHealthImg,
     tech: ['React', 'Node.js', 'Express.js', 'Groq API', 'Tailwind CSS', 'MongoDB', 'Mongoose', 'REST APIs', 'JWT Auth'],
     features: [
-      'AI medical report simplification via Groq API',
-      'Nutrition insights & health tracking',
-      'Interactive data charts with Recharts',
+      'Medical report simplifier using OCR and Groq AI',
+      'Food logging with 310+ foods and one-tap repeat',
+      'Sleep, hydration and mood tracking with charts',
       'Secure JWT authentication',
     ],
     liveUrl: 'https://ai-health-companion-phi.vercel.app/',
@@ -69,10 +68,10 @@ const projects = [
     image: whatIfImg,
     tech: ['React', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'grok api', 'REST APIs', 'JWT Auth'],
     features: [
-      'Global daily questions with dynamic vote aggregation and AI outcome insights.',
-      'Gamified daily participation streaks to boost user retention.',
-      'Instant search and genre filtering across Cinema, Anime, Science, and History.',
-      'Custom prompt interface generating structured outcomes for user-submitted scenarios.',
+      'Daily questions with voting and AI insights',
+      'Daily participation streaks',
+      'Search and filter by genre',
+      'AI answers for custom what-if questions',
     ],
     liveUrl: 'https://what-if-ask.vercel.app',
     githubUrl: 'https://github.com/Priyanshu12334/what-if',
@@ -237,7 +236,6 @@ export default function Projects() {
 
                       {mountedDetails[project.id] === 'features' && (
                         <div className="project__features">
-                          <span className="project__features-label">Key Technical Features</span>
                           <ul className="project__features-list">
                             {project.features.map((feature) => {
                               const isStructured = typeof feature === 'object' && feature !== null;
