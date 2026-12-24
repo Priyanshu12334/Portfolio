@@ -1173,6 +1173,23 @@ button, input, textarea {
         grid-template-columns: 1fr;
     }
 
+    .project__img-container {
+        height: auto;
+        overflow: visible;
+    }
+
+    .project__img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: auto;
+        object-fit: contain;
+        transform: none;
+    }
+
+    .project__card:hover .project__img {
+        transform: none;
+    }
+
     .education__card {
         flex-direction: column;
         gap: 1rem;
