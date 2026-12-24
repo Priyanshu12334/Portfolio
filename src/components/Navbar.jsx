@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, flushSync } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { SiGmail } from 'react-icons/si';
 import { GitHubIcon, LinkedInIcon, XIcon } from './SocialIcons';
@@ -13,9 +13,21 @@ const navItems = [
   { name: 'Contact', href: '#contact' },
 ];
 
+function ThemeIcon() {
+  return (
+    <span className="nav__theme-icon" aria-hidden="true">
+      <span className="nav__theme-icon--sun">
+        <Sun size={18} strokeWidth={1.8} />
+      </span>
+      <span className="nav__theme-icon--moon">
+        <Moon size={18} strokeWidth={1.8} />
+      </span>
+    </span>
+  );
+}
+
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [theme, setThemeState] = useState(() => document.documentElement.dataset.theme || 'dark');
   const [activeSection, setActiveSection] = useState(() => {
     const hashSection = window.location.hash.slice(1);
     return navItems.some(item => item.href.slice(1) === hashSection) ? hashSection : 'home';
@@ -128,16 +140,6 @@ export default function Navbar() {
 
   const closeMenu = () => setIsMenuOpen(false);
 
-  const handleToggleTheme = () => {
-    toggleTheme({
-      onChange: () => {
-        flushSync(() => {
-          setThemeState(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
-        });
-      },
-    });
-  };
-
   const handleNavClick = (e, href) => {
     e.preventDefault();
     closeMenu();
@@ -213,11 +215,9 @@ export default function Navbar() {
               </li>
             ))}
             <li className="nav__item nav__item--theme">
-              <button className="nav__theme-toggle" type="button" onClick={handleToggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
-                <span className="nav__theme-icon" key={theme} aria-hidden="true">
-                  {theme === 'dark' ? <Sun size={18} strokeWidth={1.8} /> : <Moon size={18} strokeWidth={1.8} />}
-                </span>
-                <span className="nav__theme-label">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+              <button className="nav__theme-toggle" type="button" onClick={toggleTheme} aria-label="Toggle color theme" title="Toggle color theme">
+                <ThemeIcon />
+                <span className="nav__theme-label">Theme</span>
               </button>
             </li>
           </ul>
@@ -238,10 +238,8 @@ export default function Navbar() {
         </div>
 
         <div className="nav__actions">
-          <button className="nav__theme-toggle nav__theme-toggle--mobile" type="button" onClick={handleToggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
-            <span className="nav__theme-icon" key={theme} aria-hidden="true">
-              {theme === 'dark' ? <Sun size={18} strokeWidth={1.8} /> : <Moon size={18} strokeWidth={1.8} />}
-            </span>
+          <button className="nav__theme-toggle nav__theme-toggle--mobile" type="button" onClick={toggleTheme} aria-label="Toggle color theme" title="Toggle color theme">
+            <ThemeIcon />
           </button>
           <button
             ref={toggleRef}

@@ -177,6 +177,18 @@ html[data-theme="light"] .nav__link--contact.active {
   outline-offset: 2px;
 }
 .nav__theme-icon { display: inline-flex; animation: theme-icon-in 220ms ease both; }
+.nav__theme-icon--sun,
+.nav__theme-icon--moon {
+  display: none;
+}
+
+html[data-theme="dark"] .nav__theme-icon--sun {
+  display: inline-flex;
+}
+
+html[data-theme="light"] .nav__theme-icon--moon {
+  display: inline-flex;
+}
 .nav__theme-label { display: none; }
 .nav__actions { display: contents; }
 .nav__theme-toggle--mobile { display: none; }

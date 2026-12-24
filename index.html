@@ -10,8 +10,14 @@
       let theme = 'dark';
       try {
         const savedTheme = window.localStorage.getItem('theme');
-        if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
-      } catch {}
+        theme = savedTheme === 'light' || savedTheme === 'dark'
+          ? savedTheme
+          : window.matchMedia('(prefers-color-scheme: light)').matches
+            ? 'light'
+            : 'dark';
+      } catch {
+        theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
       document.documentElement.dataset.theme = theme;
       document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f8f7f4' : '#0b0d11';
     })();

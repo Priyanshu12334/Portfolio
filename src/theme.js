@@ -30,15 +30,37 @@ const removeSwitchingClassAfterFrames = () => {
   });
 };
 
-const applyTheme = (theme, onChange) => {
+const applyTheme = (theme) => {
   applyThemeToDocument(theme);
   persistTheme(theme);
-  onChange?.();
 };
+
+const getStoredTheme = () => {
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    return stored === 'light' || stored === 'dark' ? stored : null;
+  } catch {
+    return null;
+  }
+};
+
+const getSystemTheme = () =>
+  window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 
 export const getTheme = () => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 
-export function setTheme(theme, { animate = true, onChange } = {}) {
+export function syncTheme() {
+  const theme = getStoredTheme() ?? getSystemTheme();
+  if (getTheme() !== theme) {
+    applyThemeToDocument(theme);
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('pageshow', syncTheme);
+}
+
+export function setTheme(theme, { animate = true } = {}) {
   const nextTheme = theme === 'light' ? 'light' : 'dark';
   if (getTheme() === nextTheme) return;
 
@@ -47,17 +69,17 @@ export function setTheme(theme, { animate = true, onChange } = {}) {
   if (canAnimate) {
     document.startViewTransition(() => {
       addSwitchingClass();
-      applyTheme(nextTheme, onChange);
+      applyTheme(nextTheme);
       removeSwitchingClassAfterFrames();
     });
     return;
   }
 
   addSwitchingClass();
-  applyTheme(nextTheme, onChange);
+  applyTheme(nextTheme);
   removeSwitchingClassAfterFrames();
 }
 
-export function toggleTheme({ onChange } = {}) {
-  setTheme(getTheme() === 'dark' ? 'light' : 'dark', { onChange });
+export function toggleTheme() {
+  setTheme(getTheme() === 'dark' ? 'light' : 'dark');
 }
